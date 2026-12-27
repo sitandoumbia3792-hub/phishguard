@@ -31,7 +31,8 @@ def charger():
     en_train, en_test = train_test_split(
         en, test_size=0.2, random_state=42, stratify=en["label"])
 
-    train = pd.concat([fr.iloc[i_train][["texte", "label"]], en_train])
+    comp = pd.read_csv(DATA / "complements.csv")
+    train = pd.concat([fr.iloc[i_train][["texte", "label"]], en_train, comp])
     return train, fr.iloc[i_test], en_test
 
 
